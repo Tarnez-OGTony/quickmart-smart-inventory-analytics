@@ -122,5 +122,5 @@ The project was developed to demonstrate:
 ## Author
 
 Tarnez Person  
-AI Business Solutions  
+TKH Fellow - AI Business Solutions  
 Phase 1 End of Phase Project
