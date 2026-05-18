@@ -14,12 +14,12 @@ st.set_page_config(
 # Branding Images
 st.sidebar.image(
     "images/quickmart_logo.png",
-    use_container_width=True
+    width="stretch"
 )
 
 st.image(
     "images/quickmart_banner.jpg",
-    use_container_width=True
+    width="stretch"
 )
 
 
