@@ -137,3 +137,35 @@ supplier_sales = (
 
 st.subheader("Total Units Sold by Supplier")
 st.bar_chart(supplier_sales)
+
+
+# Reorder Recommendation Engine
+st.header("Reorder Recommendations")
+
+reorder_df = products_df[
+    (products_df["base_sale_rate"] >= 30)
+].copy()
+
+
+def determine_priority(rate):
+    if rate >= 38:
+        return "High"
+    elif rate >= 34:
+        return "Medium"
+    else:
+        return "Low"
+
+
+reorder_df["priority"] = reorder_df["base_sale_rate"].apply(determine_priority)
+
+st.dataframe(
+    reorder_df[
+        [
+            "product_name",
+            "category",
+            "base_sale_rate",
+            "supplier",
+            "priority"
+        ]
+    ]
+)
