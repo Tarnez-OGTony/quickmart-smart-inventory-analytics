@@ -13,12 +13,55 @@ products_df = pd.read_sql("SELECT * FROM products", engine)
 sales_df = pd.read_sql("SELECT * FROM sales", engine)
 
 
+# Sidebar Filters
+st.sidebar.header("Dashboard Filters")
+
+selected_category = st.sidebar.selectbox(
+    "Select Category",
+    ["All"] + sorted(products_df["category"].unique().tolist())
+)
+
+selected_supplier = st.sidebar.selectbox(
+    "Select Supplier",
+    ["All"] + sorted(products_df["supplier"].unique().tolist())
+)
+
+
+# Apply Filters
+filtered_products = products_df.copy()
+
+if selected_category != "All":
+    filtered_products = filtered_products[
+        filtered_products["category"] == selected_category
+    ]
+
+if selected_supplier != "All":
+    filtered_products = filtered_products[
+        filtered_products["supplier"] == selected_supplier
+    ]
+
+
+filtered_sales = sales_df.merge(
+    filtered_products[["id"]],
+    left_on="product_id",
+    right_on="id"
+)
+
+
+# Empty Filter Protection
+if filtered_sales.empty:
+    st.warning(
+        "No records match the selected filter combination."
+    )
+    st.stop()
+
+
 # KPI Section
 st.header("Key Performance Indicators")
 
-total_products = len(products_df)
-total_sales_records = len(sales_df)
-total_units_sold = sales_df["units_sold"].sum()
+total_products = len(filtered_products)
+total_sales_records = len(filtered_sales)
+total_units_sold = filtered_sales["units_sold"].sum()
 
 col1, col2, col3 = st.columns(3)
 
@@ -31,7 +74,7 @@ col3.metric("Units Sold", total_units_sold)
 st.header("Top-Selling Products")
 
 top_products = (
-    sales_df.groupby("product_name")["units_sold"]
+    filtered_sales.groupby("product_name")["units_sold"]
     .sum()
     .sort_values(ascending=False)
     .head(10)
@@ -44,7 +87,7 @@ st.bar_chart(top_products)
 st.header("Sales by Category")
 
 category_sales = (
-    sales_df.groupby("category")["units_sold"]
+    filtered_sales.groupby("category")["units_sold"]
     .sum()
     .sort_values(ascending=False)
 )
@@ -56,7 +99,7 @@ st.bar_chart(category_sales)
 st.header("Weekend vs Weekday Sales")
 
 weekend_sales = (
-    sales_df.groupby("is_weekend")["units_sold"]
+    filtered_sales.groupby("is_weekend")["units_sold"]
     .sum()
 )
 
@@ -72,7 +115,7 @@ st.bar_chart(weekend_sales)
 st.header("Daily Sales Trend")
 
 daily_sales = (
-    sales_df.groupby("sales_date")["units_sold"]
+    filtered_sales.groupby("sales_date")["units_sold"]
     .sum()
 )
 
@@ -85,7 +128,9 @@ st.header("Store-Level Demand Forecast")
 forecast_df = daily_sales.reset_index()
 forecast_df.columns = ["sales_date", "units_sold"]
 
-forecast_df["sales_date"] = pd.to_datetime(forecast_df["sales_date"])
+forecast_df["sales_date"] = pd.to_datetime(
+    forecast_df["sales_date"]
+)
 
 forecast_df["7_day_moving_average"] = (
     forecast_df["units_sold"]
@@ -93,7 +138,9 @@ forecast_df["7_day_moving_average"] = (
     .mean()
 )
 
-latest_forecast = forecast_df["7_day_moving_average"].iloc[-1]
+latest_forecast = forecast_df[
+    "7_day_moving_average"
+].iloc[-1]
 
 st.metric(
     "Projected Next-Day Store Demand",
@@ -109,19 +156,19 @@ st.line_chart(
 
 # Products Preview
 st.header("Products Table")
-st.dataframe(products_df.head(20))
+st.dataframe(filtered_products.head(20))
 
 
 # Sales Preview
 st.header("Sales Table")
-st.dataframe(sales_df.head(20))
+st.dataframe(filtered_sales.head(20))
 
 
 # Low Inventory Alerts
 st.header("Low Inventory Alerts")
 
-low_inventory_df = products_df[
-    products_df["base_sale_rate"] > 30
+low_inventory_df = filtered_products[
+    filtered_products["base_sale_rate"] > 30
 ]
 
 st.dataframe(
@@ -140,7 +187,7 @@ st.dataframe(
 st.header("Supplier Analytics")
 
 supplier_counts = (
-    products_df["supplier"]
+    filtered_products["supplier"]
     .value_counts()
     .sort_values(ascending=False)
 )
@@ -148,9 +195,10 @@ supplier_counts = (
 st.subheader("Products Supplied by Supplier")
 st.bar_chart(supplier_counts)
 
+
 supplier_sales = (
-    sales_df.merge(
-        products_df[["id", "supplier"]],
+    filtered_sales.merge(
+        filtered_products[["id", "supplier"]],
         left_on="product_id",
         right_on="id"
     )
@@ -166,8 +214,8 @@ st.bar_chart(supplier_sales)
 # Reorder Recommendation Engine
 st.header("Reorder Recommendations")
 
-reorder_df = products_df[
-    products_df["base_sale_rate"] >= 30
+reorder_df = filtered_products[
+    filtered_products["base_sale_rate"] >= 30
 ].copy()
 
 
@@ -180,7 +228,9 @@ def determine_priority(rate):
         return "Low"
 
 
-reorder_df["priority"] = reorder_df["base_sale_rate"].apply(determine_priority)
+reorder_df["priority"] = reorder_df[
+    "base_sale_rate"
+].apply(determine_priority)
 
 st.dataframe(
     reorder_df[
