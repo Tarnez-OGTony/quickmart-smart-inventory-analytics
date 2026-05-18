@@ -106,3 +106,34 @@ st.dataframe(
         ]
     ]
 )
+
+
+# Supplier Analytics
+st.header("Supplier Analytics")
+
+
+# Products by Supplier
+supplier_counts = (
+    products_df["supplier"]
+    .value_counts()
+    .sort_values(ascending=False)
+)
+
+st.subheader("Products Supplied by Supplier")
+st.bar_chart(supplier_counts)
+
+
+# Units Sold by Supplier
+supplier_sales = (
+    sales_df.merge(
+        products_df[["id", "supplier"]],
+        left_on="product_id",
+        right_on="id"
+    )
+    .groupby("supplier")["units_sold"]
+    .sum()
+    .sort_values(ascending=False)
+)
+
+st.subheader("Total Units Sold by Supplier")
+st.bar_chart(supplier_sales)
