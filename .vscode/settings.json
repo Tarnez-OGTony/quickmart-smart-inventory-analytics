@@ -1,0 +1,10 @@
+{
+    "sqltools.connections": [
+        {
+            "previewLimit": 50,
+            "driver": "SQLite",
+            "name": "smart_inventory_db",
+            "database": "${workspaceFolder:smart_inventory}/smart_inventory.db"
+        }
+    ]
+}
