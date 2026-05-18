@@ -40,7 +40,6 @@ if selected_supplier != "All":
         filtered_products["supplier"] == selected_supplier
     ]
 
-
 filtered_sales = sales_df.merge(
     filtered_products[["id"]],
     left_on="product_id",
@@ -50,9 +49,7 @@ filtered_sales = sales_df.merge(
 
 # Empty Filter Protection
 if filtered_sales.empty:
-    st.warning(
-        "No records match the selected filter combination."
-    )
+    st.warning("No records match the selected filter combination.")
     st.stop()
 
 
@@ -68,6 +65,49 @@ col1, col2, col3 = st.columns(3)
 col1.metric("Total Products", total_products)
 col2.metric("Sales Records", total_sales_records)
 col3.metric("Units Sold", total_units_sold)
+
+
+# Executive Insights
+st.header("Executive Insights")
+
+top_category = (
+    filtered_sales.groupby("category")["units_sold"]
+    .sum()
+    .sort_values(ascending=False)
+    .index[0]
+)
+
+top_supplier = (
+    filtered_sales.merge(
+        filtered_products[["id", "supplier"]],
+        left_on="product_id",
+        right_on="id"
+    )
+    .groupby("supplier")["units_sold"]
+    .sum()
+    .sort_values(ascending=False)
+    .index[0]
+)
+
+high_reorder_count = len(
+    filtered_products[filtered_products["base_sale_rate"] >= 38]
+)
+
+weekend_total = filtered_sales[
+    filtered_sales["is_weekend"] == 1
+]["units_sold"].sum()
+
+weekday_total = filtered_sales[
+    filtered_sales["is_weekend"] == 0
+]["units_sold"].sum()
+
+st.write(f"**Top-performing category:** {top_category}")
+st.write(f"**Highest-impact supplier:** {top_supplier}")
+st.write(f"**High-priority reorder candidates:** {high_reorder_count}")
+st.write(
+    f"**Weekend demand comparison:** Weekend units sold = {weekend_total}, "
+    f"Weekday units sold = {weekday_total}"
+)
 
 
 # Top Selling Products
