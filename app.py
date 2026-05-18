@@ -4,8 +4,33 @@ import pandas as pd
 from database import engine
 
 
+# Page Config
+st.set_page_config(
+    page_title="QuickMart Executive Dashboard",
+    layout="wide"
+)
+
+
+# Branding Images
+st.sidebar.image(
+    "images/quickmart_logo.png",
+    use_container_width=True
+)
+
+st.image(
+    "images/quickmart_banner.jpg",
+    use_container_width=True
+)
+
+
 # Dashboard Title
-st.title("Smart Inventory Analytics Dashboard")
+st.title("QuickMart Smart Inventory Analytics Dashboard")
+
+st.markdown(
+    """
+    ### AI-Driven Retail Intelligence Platform
+    """
+)
 
 
 # Load Data
@@ -162,7 +187,7 @@ heatmap_pivot = heatmap_pivot.reindex(
 )
 
 st.dataframe(
-    heatmap_pivot.style.background_gradient(cmap="Blues")
+    heatmap_pivot.style.background_gradient(cmap="Greens")
 )
 
 
