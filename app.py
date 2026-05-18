@@ -79,6 +79,34 @@ daily_sales = (
 st.line_chart(daily_sales)
 
 
+# Store-Level Forecasting
+st.header("Store-Level Demand Forecast")
+
+forecast_df = daily_sales.reset_index()
+forecast_df.columns = ["sales_date", "units_sold"]
+
+forecast_df["sales_date"] = pd.to_datetime(forecast_df["sales_date"])
+
+forecast_df["7_day_moving_average"] = (
+    forecast_df["units_sold"]
+    .rolling(window=7)
+    .mean()
+)
+
+latest_forecast = forecast_df["7_day_moving_average"].iloc[-1]
+
+st.metric(
+    "Projected Next-Day Store Demand",
+    int(latest_forecast)
+)
+
+st.line_chart(
+    forecast_df.set_index("sales_date")[
+        ["units_sold", "7_day_moving_average"]
+    ]
+)
+
+
 # Products Preview
 st.header("Products Table")
 st.dataframe(products_df.head(20))
@@ -111,8 +139,6 @@ st.dataframe(
 # Supplier Analytics
 st.header("Supplier Analytics")
 
-
-# Products by Supplier
 supplier_counts = (
     products_df["supplier"]
     .value_counts()
@@ -122,8 +148,6 @@ supplier_counts = (
 st.subheader("Products Supplied by Supplier")
 st.bar_chart(supplier_counts)
 
-
-# Units Sold by Supplier
 supplier_sales = (
     sales_df.merge(
         products_df[["id", "supplier"]],
@@ -143,7 +167,7 @@ st.bar_chart(supplier_sales)
 st.header("Reorder Recommendations")
 
 reorder_df = products_df[
-    (products_df["base_sale_rate"] >= 30)
+    products_df["base_sale_rate"] >= 30
 ].copy()
 
 
