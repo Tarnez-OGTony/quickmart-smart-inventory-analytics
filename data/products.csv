@@ -1,0 +1,101 @@
+id,product_uuid,product_name,category,base_sale_rate,weekend_multiplier,supplier
+1,70d80864-dd99-469c-bd10-4dd66954ee5b,Threat,Produce,27,1.68,J. Ortiz Dry Goods
+2,b278155c-4d76-49f6-ab4b-be6bb10b99d7,Never,Frozen,19,1.58,Shaunya Baked Goods
+3,7d430491-9187-4d41-bfd4-7059214a9a4d,Training,Produce,22,1.42,QuickStock Inc
+4,a827e6ef-16d3-47a6-a366-6a640228cb67,Tree,Dairy,10,2.25,QuickStock Inc
+5,53b727ae-1735-4b6f-ac2e-603b784282a5,Hot,Dairy,11,1.46,City Supply Co
+6,fd767052-cc10-4eaf-b045-4ee250ba33db,Mrs,Beverages,13,1.41,Northside Distributors
+7,fedeeea3-cdbb-4d54-b5e1-7d645a4a6ab1,Hair,Meat,29,2.17,Prime Retail Supply
+8,faee6695-3a8f-45b6-a360-82abeaad680b,Decade,Meat,39,1.73,Alex G Housewares Inc.
+9,ca348c6c-0d62-40dc-b4bf-13a86d9105a3,School,Meat,38,1.93,Shaunya Baked Goods
+10,044957ce-b086-4291-8348-c6e168fe0334,Start,Beverages,12,2.31,Northside Distributors
+11,6be1f967-87a4-4731-8f58-01237e61e522,Project,Meat,12,1.27,Northside Distributors
+12,9780d637-a287-4b64-be42-c40bb11e0097,Suffer,Meat,15,2.14,QuickStock Inc
+13,eefa8a5e-a456-4d70-9d8e-cbb646b2c7fd,Source,Bakery,23,2.37,Alex G Housewares Inc.
+14,35436af7-80d9-4c62-8a4b-0853afb40b30,For,Dairy,28,1.49,QuickStock Inc
+15,4082ee68-e396-4dec-981c-72dc88331020,Point,Frozen,18,1.61,J. Ortiz Dry Goods
+16,5d001172-ab0b-411e-bacb-7e53cbe770ec,Accept,Produce,19,2.17,J. Ortiz Dry Goods
+17,0f308832-3ab7-4f46-a34f-c3e9b20937cd,Ask,Frozen,34,1.38,OGTony Food Emporium
+18,22b41c82-1e81-47bf-b0a0-3f39c50b1850,Live,Beverages,21,1.35,OGTony Food Emporium
+19,7124712d-1bb4-438d-b950-28a69b5a163e,Degree,Produce,26,1.73,Prime Retail Supply
+20,2afa280f-4509-42d6-b193-5e66481d0028,Prepare,Produce,37,2.38,Prime Retail Supply
+21,05f3bd01-9340-4b55-9ecb-73467593da91,Feel,Dairy,5,1.42,J. Ortiz Dry Goods
+22,da5f44d1-3948-42f9-9159-581d2835a8ca,Rich,Dairy,8,1.96,OGTony Food Emporium
+23,c1418042-faff-46ea-9e8d-4ef5cc91a620,Store,Beverages,37,1.4,Alex G Housewares Inc.
+24,85edbdd6-6ce3-41df-8851-868edda71706,Direction,Bakery,32,1.24,Prime Retail Supply
+25,ba2a1d2f-f32d-46ef-9c0e-807f73304ab3,Sit,Produce,16,2.28,J. Ortiz Dry Goods
+26,3ecdd7b3-d1bf-492a-93ee-b414d1db8c8f,High,Meat,17,1.29,Metro Wholesale
+27,056563f7-908b-40df-b6d6-df30159a13a5,Various,Meat,20,2.49,City Supply Co
+28,f0ebcf8c-81df-4f61-9b0a-7ccec2aaab8f,Exist,Produce,37,1.98,Metro Wholesale
+29,22e640d9-08fb-48dc-ab71-fab300287f72,List,Produce,31,1.71,Prime Retail Supply
+30,8e30e515-d90e-4b74-a421-468395d9111f,Economic,Frozen,23,2.02,QuickStock Inc
+31,8dafe5f8-6e65-4170-b099-4bbbdaf4e97a,Relationship,Meat,30,2.22,Shaunya Baked Goods
+32,e2d9fbd1-5afc-4d60-9bb2-17b817fef7db,Course,Bakery,14,1.48,Shaunya Baked Goods
+33,0db1b06b-b7c1-4990-9f2f-3b4beaa9c2f1,Couple,Produce,9,1.86,City Supply Co
+34,8a85f090-6b37-4910-b691-80306ae6171f,Mouth,Frozen,34,2.49,Alex G Housewares Inc.
+35,df55f751-ce8f-42cb-a239-f6632ad8bcea,Culture,Dairy,38,1.29,Shaunya Baked Goods
+36,169fbdc0-1290-468e-9eb8-ee87a5db65e9,Pick,Dairy,24,1.43,OGTony Food Emporium
+37,01746686-218d-488a-a513-8bfdcfa85610,Suddenly,Bakery,40,2.31,Metro Wholesale
+38,5d58223a-f0b0-42d7-a1f4-47e37f81f1ee,Whose,Bakery,39,2.46,QuickStock Inc
+39,13f5f0ca-1ccc-4a8c-b400-d7bd0ecfbf0f,Relationship,Beverages,24,1.47,Northside Distributors
+40,ea70c4f6-c749-4ead-aa3a-ab26f20b0a7c,Per,Produce,6,2.26,OGTony Food Emporium
+41,7e435f8a-3bf3-4324-afa4-97d01c4ff364,Image,Frozen,31,2.44,Prime Retail Supply
+42,08264d18-e83d-43fe-a91b-6f77c63cf0f2,Remember,Bakery,14,1.46,Metro Wholesale
+43,9a2b3059-76b4-4ed7-9f61-6b830cec133f,Tough,Dairy,17,2.09,J. Ortiz Dry Goods
+44,aa32b9c9-75e3-471c-acba-21eeaeeca193,End,Produce,20,1.3,Metro Wholesale
+45,b85ed541-4e52-4df6-b26f-66b034ee8f27,Country,Beverages,33,1.82,Metro Wholesale
+46,ef6924a0-3692-415b-9ce4-e9c08863cd3c,Investment,Dairy,8,1.32,QuickStock Inc
+47,ddf58adb-e3a0-46e8-b6f0-5fd4d6fd3972,Individual,Bakery,13,1.54,QuickStock Inc
+48,d56463a5-9ea0-47cc-97c2-1b180f53bf67,Machine,Frozen,32,1.83,Alex G Housewares Inc.
+49,721d99e5-2b2e-4629-8910-c4cb3ce5b792,System,Beverages,32,1.52,Shaunya Baked Goods
+50,bb808639-ce2c-4a5b-8a8b-99c0dced3b80,Computer,Dairy,30,1.36,J. Ortiz Dry Goods
+51,edc02a7a-fd4b-4596-8128-d358d101f7a7,Subject,Dairy,31,2.31,Prime Retail Supply
+52,0febec37-c09b-4e16-a8f9-05fdae80a4ad,History,Bakery,16,1.37,OGTony Food Emporium
+53,3dc823c6-2e67-400e-93ee-a622d5f2d369,Support,Meat,5,2.04,Alex G Housewares Inc.
+54,d27dba45-9908-470a-b7bf-860930bb77a1,Thousand,Frozen,6,2.17,Metro Wholesale
+55,84ca8100-f645-4143-ab68-621eba9f1d17,Energy,Dairy,10,2.16,Alex G Housewares Inc.
+56,940db10a-9311-483e-bfde-d24f96346b8a,Body,Bakery,17,1.48,Prime Retail Supply
+57,1cc9ba25-f47c-4dcb-9aed-7cc6ee6aab6d,Certainly,Bakery,26,2.39,Alex G Housewares Inc.
+58,7d9adb54-fc9d-4362-8f7b-4a81c97e98da,Hard,Dairy,28,2.28,Northside Distributors
+59,732529c8-590b-4134-ad9b-c48135f1e9e5,Main,Bakery,10,1.66,Alex G Housewares Inc.
+60,ac45dcda-04a1-41ee-8124-c080f3e964ae,Water,Dairy,37,1.95,J. Ortiz Dry Goods
+61,cff93063-8ec2-4a2a-84dc-4106404076ef,Different,Beverages,32,2.47,Alex G Housewares Inc.
+62,75151216-28f9-40d7-9f9c-471def91821c,Century,Dairy,30,1.94,Metro Wholesale
+63,150386a5-cb1e-4075-90e7-4a0d8d086a7a,Prevent,Meat,32,1.5,OGTony Food Emporium
+64,57ded718-5c8a-4d75-8f36-66dfc77353ab,Write,Dairy,13,1.79,Alex G Housewares Inc.
+65,d8b65002-29f5-499e-ae73-1f47dcfe983f,Message,Produce,40,2.29,Shaunya Baked Goods
+66,da66dae1-d812-4718-8739-e7302418bf77,Away,Beverages,36,2.22,Metro Wholesale
+67,0dbc2ead-690f-4411-9919-25de6bfe5968,Blood,Bakery,32,1.6,Metro Wholesale
+68,b8e405f3-44a9-4247-9180-2355162298d9,Capital,Beverages,14,1.5,J. Ortiz Dry Goods
+69,3947e0e8-5c0a-45b0-a0da-7465c7702d5a,Agent,Beverages,19,2.29,Prime Retail Supply
+70,98b9329e-a038-485e-90c3-0183088bd687,Responsibility,Bakery,28,2.05,OGTony Food Emporium
+71,a52704e9-f0f5-4709-973d-603d8253b835,Population,Dairy,23,1.91,Prime Retail Supply
+72,2a424cd5-c378-44bf-bffa-836ef16cbccd,Exist,Dairy,12,1.64,J. Ortiz Dry Goods
+73,f12bf898-9a48-4782-bca8-8cffbab058a6,Media,Frozen,39,1.23,Shaunya Baked Goods
+74,94824115-ca24-48c4-b9ff-f6e38f6bea15,Station,Frozen,26,1.84,Metro Wholesale
+75,70fe233c-36b8-41fe-b680-79bfa98cc96f,Condition,Beverages,23,1.22,QuickStock Inc
+76,c6c46371-43fd-418a-8e48-ed542954337c,Lay,Frozen,39,2.34,Prime Retail Supply
+77,887524c1-481e-4af6-843e-484afdc418a5,Service,Beverages,26,1.48,QuickStock Inc
+78,fda61f56-9b3d-4092-95b5-84823ab71e73,Its,Produce,7,2.05,Prime Retail Supply
+79,97a3b611-d72d-4434-8c52-a336797378f1,Ever,Beverages,38,2.1,J. Ortiz Dry Goods
+80,b17aead6-5e72-4323-a77f-cb0ad7075936,Build,Bakery,39,1.2,J. Ortiz Dry Goods
+81,df2f8bd1-6113-432f-aedd-04266e280a43,Short,Beverages,25,1.25,Shaunya Baked Goods
+82,15d5e5b5-c4ca-4656-b59f-50372746d0a4,Everyone,Bakery,28,1.95,Prime Retail Supply
+83,e846d6a0-0e85-4074-84dc-d717532fb3b8,Song,Dairy,33,1.81,Alex G Housewares Inc.
+84,6e1cc063-08b8-45f5-95b3-3a0007db4e4e,Attorney,Dairy,35,1.69,Alex G Housewares Inc.
+85,c20418d2-63c7-4c3a-af54-4d6e379c96d5,Back,Frozen,6,1.68,City Supply Co
+86,7eaac8dc-dd16-435b-8ac3-dd99da46eabe,People,Frozen,25,1.66,QuickStock Inc
+87,ce7176a3-c88f-4aa5-a411-e2fc26abb25e,Represent,Bakery,7,1.72,Prime Retail Supply
+88,e6ab1458-fd1c-45c4-a5b4-8671d1d99f45,Thank,Frozen,38,1.48,J. Ortiz Dry Goods
+89,78293813-909a-4b04-8752-34ee3577a6d1,Without,Produce,37,1.77,Prime Retail Supply
+90,afb54a6e-aca3-444b-95fc-341e16463030,Measure,Frozen,10,2.49,J. Ortiz Dry Goods
+91,64454901-a8f5-4f9d-aaa0-3276b7a0730a,Production,Meat,14,1.41,Prime Retail Supply
+92,7dd06109-82cc-408c-9324-f0372944f8c1,Agree,Meat,21,1.62,QuickStock Inc
+93,35ddfacf-8069-4aaf-9305-157b9ed53c61,Wife,Meat,39,2.23,J. Ortiz Dry Goods
+94,93066a0a-b857-49d3-8f9f-66922546fb6b,Peace,Bakery,40,2.12,Alex G Housewares Inc.
+95,d33f8303-0694-4a84-9984-9cf48fbfd3f6,Both,Dairy,19,2.17,QuickStock Inc
+96,33193ee4-0d11-467e-bdfc-d96485c4c7c3,Condition,Dairy,15,1.25,Alex G Housewares Inc.
+97,89583a53-c1b8-4a7b-a991-52d2f093ad91,Management,Beverages,40,2.1,Prime Retail Supply
+98,0d17104b-bca4-4b9d-bf45-7553818fe544,Grow,Bakery,14,1.2,OGTony Food Emporium
+99,01c8e4eb-4a52-46b5-9dd3-dd76710569b3,Stuff,Beverages,24,1.48,J. Ortiz Dry Goods
+100,ef32754b-0288-4a7f-81e4-692311c30d08,Daughter,Frozen,25,2.22,Shaunya Baked Goods
