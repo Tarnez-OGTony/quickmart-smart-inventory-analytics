@@ -6,6 +6,8 @@ QuickMart Smart Inventory Analytics is a Python-based retail analytics platform 
 
 The platform uses realistic synthetic retail data to model inventory activity across multiple product categories and suppliers.
 
+Lovable Link: https://quickmart-dash-insight.lovable.app
+
 ---
 
 ## Features
