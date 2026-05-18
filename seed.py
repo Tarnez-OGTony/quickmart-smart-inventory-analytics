@@ -1,6 +1,9 @@
 from faker import Faker
 import random
+import uuid
 
+from database import Base
+from database import engine
 from database import SessionLocal
 from models import Product
 
@@ -10,8 +13,9 @@ fake = Faker()
 session = SessionLocal()
 
 
-# Optional: clear existing records first
-session.query(Product).delete()
+# Rebuild database tables to match current models
+Base.metadata.drop_all(bind=engine)
+Base.metadata.create_all(bind=engine)
 
 
 categories = [
@@ -39,13 +43,12 @@ suppliers = [
 for _ in range(100):
 
     product = Product(
+        product_uuid=str(uuid.uuid4()),
         product_name=fake.word().title(),
         category=random.choice(categories),
-        quantity=random.randint(0, 200),
-        price=round(random.uniform(5.0, 500.0), 2),
-        supplier=random.choice(suppliers),
-        reorder_level=random.randint(5, 25),
-        discontinued=random.choice([True, False])
+        base_sale_rate=random.randint(5, 40),
+        weekend_multiplier=round(random.uniform(1.2, 2.5), 2),
+        supplier=random.choice(suppliers)
     )
 
     session.add(product)
@@ -53,4 +56,4 @@ for _ in range(100):
 
 session.commit()
 
-print("100 fake inventory records inserted successfully!")
+print("100 fake products inserted successfully!")
