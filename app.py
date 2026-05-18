@@ -4,12 +4,16 @@ import pandas as pd
 from database import engine
 
 
+# Dashboard Title
 st.title("Smart Inventory Analytics Dashboard")
 
+
+# Load Data
 products_df = pd.read_sql("SELECT * FROM products", engine)
 sales_df = pd.read_sql("SELECT * FROM sales", engine)
 
 
+# KPI Section
 st.header("Key Performance Indicators")
 
 total_products = len(products_df)
@@ -23,6 +27,7 @@ col2.metric("Sales Records", total_sales_records)
 col3.metric("Units Sold", total_units_sold)
 
 
+# Top Selling Products
 st.header("Top-Selling Products")
 
 top_products = (
@@ -35,6 +40,7 @@ top_products = (
 st.bar_chart(top_products)
 
 
+# Sales by Category
 st.header("Sales by Category")
 
 category_sales = (
@@ -46,6 +52,7 @@ category_sales = (
 st.bar_chart(category_sales)
 
 
+# Weekend vs Weekday Analysis
 st.header("Weekend vs Weekday Sales")
 
 weekend_sales = (
@@ -61,6 +68,7 @@ weekend_sales.index = weekend_sales.index.map({
 st.bar_chart(weekend_sales)
 
 
+# Daily Sales Trend
 st.header("Daily Sales Trend")
 
 daily_sales = (
@@ -71,9 +79,30 @@ daily_sales = (
 st.line_chart(daily_sales)
 
 
+# Products Preview
 st.header("Products Table")
 st.dataframe(products_df.head(20))
 
 
+# Sales Preview
 st.header("Sales Table")
 st.dataframe(sales_df.head(20))
+
+
+# Low Inventory Alerts
+st.header("Low Inventory Alerts")
+
+low_inventory_df = products_df[
+    products_df["base_sale_rate"] > 30
+]
+
+st.dataframe(
+    low_inventory_df[
+        [
+            "product_name",
+            "category",
+            "base_sale_rate",
+            "supplier"
+        ]
+    ]
+)
