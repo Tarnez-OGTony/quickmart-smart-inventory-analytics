@@ -40,6 +40,7 @@ if selected_supplier != "All":
         filtered_products["supplier"] == selected_supplier
     ]
 
+
 filtered_sales = sales_df.merge(
     filtered_products[["id"]],
     left_on="product_id",
@@ -49,7 +50,9 @@ filtered_sales = sales_df.merge(
 
 # Empty Filter Protection
 if filtered_sales.empty:
-    st.warning("No records match the selected filter combination.")
+    st.warning(
+        "No records match the selected filter combination."
+    )
     st.stop()
 
 
@@ -90,7 +93,9 @@ top_supplier = (
 )
 
 high_reorder_count = len(
-    filtered_products[filtered_products["base_sale_rate"] >= 38]
+    filtered_products[
+        filtered_products["base_sale_rate"] >= 38
+    ]
 )
 
 weekend_total = filtered_sales[
@@ -104,8 +109,10 @@ weekday_total = filtered_sales[
 st.write(f"**Top-performing category:** {top_category}")
 st.write(f"**Highest-impact supplier:** {top_supplier}")
 st.write(f"**High-priority reorder candidates:** {high_reorder_count}")
+
 st.write(
-    f"**Weekend demand comparison:** Weekend units sold = {weekend_total}, "
+    f"**Weekend demand comparison:** "
+    f"Weekend units sold = {weekend_total}, "
     f"Weekday units sold = {weekday_total}"
 )
 
@@ -121,6 +128,42 @@ top_products = (
 )
 
 st.bar_chart(top_products)
+
+
+# Top Selling Products Heatmap
+st.header("Top Selling Products Heatmap")
+
+top_product_names = top_products.index.tolist()
+
+heatmap_df = filtered_sales[
+    filtered_sales["product_name"].isin(top_product_names)
+]
+
+heatmap_pivot = heatmap_df.pivot_table(
+    values="units_sold",
+    index="product_name",
+    columns="day_of_week",
+    aggfunc="sum",
+    fill_value=0
+)
+
+day_order = [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday"
+]
+
+heatmap_pivot = heatmap_pivot.reindex(
+    columns=day_order
+)
+
+st.dataframe(
+    heatmap_pivot.style.background_gradient(cmap="Blues")
+)
 
 
 # Sales by Category
@@ -166,7 +209,10 @@ st.line_chart(daily_sales)
 st.header("Store-Level Demand Forecast")
 
 forecast_df = daily_sales.reset_index()
-forecast_df.columns = ["sales_date", "units_sold"]
+forecast_df.columns = [
+    "sales_date",
+    "units_sold"
+]
 
 forecast_df["sales_date"] = pd.to_datetime(
     forecast_df["sales_date"]
@@ -233,6 +279,7 @@ supplier_counts = (
 )
 
 st.subheader("Products Supplied by Supplier")
+
 st.bar_chart(supplier_counts)
 
 
@@ -248,6 +295,7 @@ supplier_sales = (
 )
 
 st.subheader("Total Units Sold by Supplier")
+
 st.bar_chart(supplier_sales)
 
 
